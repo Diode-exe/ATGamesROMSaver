@@ -1,0 +1,36 @@
+import subprocess
+import requests, zipfile, io
+import time
+
+print("Welcome to the ATGames ROM Saver!")
+
+print("Make sure your device is connected!")
+
+input("Press Enter to continue...")
+
+print("Downloading ADB...")
+
+time.sleep(1)
+
+url = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+r = requests.get(url)
+r.raise_for_status()
+
+with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+    z.extractall("platform-tools")
+
+print("ADB extracted to ./platform-tools/")
+
+input("Make sure there are no other Android devices connected, otherwise this won't work! Press Enter to continue...")
+
+subprocess.run(r".\platform-tools\platform-tools\adb.exe pull /system", shell=True)
+
+print("If there were no errors, the ROMs will be in system\\atgames\\Genesis")
+
+print("Also, the APK for the game picker UI is in system\\app")
+
+subprocess.run(r".\platform-tools\platform-tools\adb.exe shell getprop ro.build.version.release", shell=True)
+
+print("That number is what Android version your device runs on. Typically, it's 4.4.4. ")
+
+print("Thank you for using the ATGames ROM Saver!")
