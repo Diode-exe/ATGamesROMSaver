@@ -8,18 +8,23 @@ print("Make sure your device is connected!")
 
 input("Press Enter to continue...")
 
-print("Downloading ADB...")
+dl = input("Do you have ADB downloaded in this folder? This is important. If you redownload ADB, it may overwrite what you have already" \
+"dumped from your system. ")
+if dl:
+    print("Downloading ADB...")
 
-time.sleep(1)
+    time.sleep(1)
 
-url = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
-r = requests.get(url)
-r.raise_for_status()
+    url = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+    r = requests.get(url)
+    r.raise_for_status()
 
-with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-    z.extractall("platform-tools")
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        z.extractall("platform-tools")
 
-print("ADB extracted to ./platform-tools/")
+    print("ADB extracted to ./platform-tools/")
+else:
+    print("Not downloading ADB")
 
 input("Make sure there are no other Android devices connected, otherwise this won't work! Press Enter to continue...")
 
